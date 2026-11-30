@@ -1179,15 +1179,6 @@
               </select>
               <select id="filterQClassLevel" class="form-control" onchange="loadFilteredQuestions()">
                 <option value="">-- Semua Tingkat Kelas --</option>
-                <option value="1">Kelas 1</option>
-                <option value="2">Kelas 2</option>
-                <option value="3">Kelas 3</option>
-                <option value="4">Kelas 4</option>
-                <option value="5">Kelas 5</option>
-                <option value="6">Kelas 6</option>
-                <option value="7">Kelas 7</option>
-                <option value="8">Kelas 8</option>
-                <option value="9">Kelas 9</option>
                 <option value="10">Kelas 10</option>
                 <option value="11">Kelas 11</option>
                 <option value="12">Kelas 12</option>
@@ -3024,10 +3015,10 @@
         QuestionImageURL: '',
         Discussion: '',
         Options: [
-          { OptionLabel: 'A', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'TRUE' },
-          { OptionLabel: 'B', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' },
-          { OptionLabel: 'C', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' },
-          { OptionLabel: 'D', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' }
+          { OptionLabel: ' ', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'TRUE' },
+          { OptionLabel: ' ', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' },
+          { OptionLabel: ' ', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' },
+          { OptionLabel: ' ', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' }
         ]
       };
 
@@ -3150,7 +3141,7 @@
       }
       if (qType === 'PG' || qType === 'PGK') {
         if (window._editorCurrentOptions.length < 4) {
-          window._editorCurrentOptions = ['A', 'B', 'C', 'D'].map((lbl, i) => ({
+          window._editorCurrentOptions = [' ', ' ', ' ', ' '].map((lbl, i) => ({
             OptionLabel: lbl, OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: i === 0 ? 'TRUE' : 'FALSE'
           }));
         }
@@ -4909,7 +4900,7 @@
             <tr><td>NIS / NISN</td><td>: ${escapeHtml(st.NIS)} / ${escapeHtml(st.NISN || '-')}</td></tr>
             <tr><td>Kelas</td><td>: <strong>${escapeHtml(st.ClassName)}</strong></td></tr>
             <tr><td>Username</td><td>: <code style="font-weight:700;">${escapeHtml(st.Username)}</code></td></tr>
-            <tr><td>Password</td><td>: <em>(Sesuai NIS / Akun Siswa)</em></td></tr>
+            <tr><td>Password</td><td>: <code style="font-weight:700;">${escapeHtml(st.NIS)}</td></tr>
           </table>
           <div style="margin-top:10px; text-align:right; font-size:10.5px;">
             <div>Kepala Sekolah,</div>
