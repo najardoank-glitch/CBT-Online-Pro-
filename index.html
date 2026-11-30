@@ -738,7 +738,7 @@
   <div id="loginView" class="login-wrapper">
     <div class="login-card">
       <img id="loginSchoolLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo Sekolah" class="login-logo">
-      <div id="loginSchoolName" class="login-title">CBT SMKN 1 TAMBELANG</div>
+      <div id="loginSchoolName" class="login-title">CBT PRO NUSANTARA</div>
       <div id="loginSubtitle" class="login-subtitle">Sistem Ujian Berbasis Komputer Terintegrasi</div>
 
       <form id="loginForm" onsubmit="handleLoginSubmit(event)">
@@ -1179,6 +1179,15 @@
               </select>
               <select id="filterQClassLevel" class="form-control" onchange="loadFilteredQuestions()">
                 <option value="">-- Semua Tingkat Kelas --</option>
+                <option value="1">Kelas 1</option>
+                <option value="2">Kelas 2</option>
+                <option value="3">Kelas 3</option>
+                <option value="4">Kelas 4</option>
+                <option value="5">Kelas 5</option>
+                <option value="6">Kelas 6</option>
+                <option value="7">Kelas 7</option>
+                <option value="8">Kelas 8</option>
+                <option value="9">Kelas 9</option>
                 <option value="10">Kelas 10</option>
                 <option value="11">Kelas 11</option>
                 <option value="12">Kelas 12</option>
@@ -1864,8 +1873,8 @@
 
     /* ================= KONFIGURASI SUPABASE (WAJIB DIISI) ================= */
     const SUPABASE_CONFIG = {
-      URL: 'https://ecphmufkfxcrmgsxbxaq.supabase.co',
-      ANON_KEY: 'sb_publishable_nhokEhZYSFUdtLiw8hthXw_DN742LnS',
+      URL: 'GANTI_URL_PROJECT',
+      ANON_KEY: 'GANTI_API_PUBLISH_KEY',
       BUCKET: 'cbt-assets'
     };
 
@@ -2206,7 +2215,7 @@
 
     function applySchoolBranding() {
       const s = STATE.settings || {};
-      const name = s.SCHOOL_NAME || 'SMKN 1 TAMBELANG';
+      const name = s.SCHOOL_NAME || 'SMP NEGERI UNGGULAN NUSANTARA';
       const logo = s.SCHOOL_LOGO || 'https://cdn-icons-png.flaticon.com/512/3135/3135755.png';
       const tp = 'TP ' + (s.ACADEMIC_YEAR || '2026/2027') + ' - ' + (s.SEMESTER || 'Ganjil');
 
@@ -3015,10 +3024,10 @@
         QuestionImageURL: '',
         Discussion: '',
         Options: [
-          { OptionLabel: ' ', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'TRUE' },
-          { OptionLabel: ' ', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' },
-          { OptionLabel: ' ', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' },
-          { OptionLabel: ' ', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' }
+          { OptionLabel: 'A', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'TRUE' },
+          { OptionLabel: 'B', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' },
+          { OptionLabel: 'C', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' },
+          { OptionLabel: 'D', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'FALSE' }
         ]
       };
 
@@ -3141,7 +3150,7 @@
       }
       if (qType === 'PG' || qType === 'PGK') {
         if (window._editorCurrentOptions.length < 4) {
-          window._editorCurrentOptions = [' ', ' ', ' ', ' '].map((lbl, i) => ({
+          window._editorCurrentOptions = ['A', 'B', 'C', 'D'].map((lbl, i) => ({
             OptionLabel: lbl, OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: i === 0 ? 'TRUE' : 'FALSE'
           }));
         }
@@ -4900,7 +4909,7 @@
             <tr><td>NIS / NISN</td><td>: ${escapeHtml(st.NIS)} / ${escapeHtml(st.NISN || '-')}</td></tr>
             <tr><td>Kelas</td><td>: <strong>${escapeHtml(st.ClassName)}</strong></td></tr>
             <tr><td>Username</td><td>: <code style="font-weight:700;">${escapeHtml(st.Username)}</code></td></tr>
-            <tr><td>Password</td><td>: <code style="font-weight:700;">${escapeHtml(st.NIS)}</td></tr>
+            <tr><td>Password</td><td>: <em>(Sesuai NIS / Akun Siswa)</em></td></tr>
           </table>
           <div style="margin-top:10px; text-align:right; font-size:10.5px;">
             <div>Kepala Sekolah,</div>
